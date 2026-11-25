@@ -1,0 +1,3 @@
+issuer,asset_class,gross_bn,as_of,life_low_yrs,life_high_yrs,source_url,note
+CoreWeave,Technology equipment (GPUs and servers),47.023,2026-09-30,6,6,https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm,Q3 10-Q Note 5. Life: 10-K FY2025 'Technology equipment 6 years' (changed from five to six years effective Jan 1 2023)
+CoreWeave,Data center equipment and leasehold improvements,7.118,2026-09-30,5,12,https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm,Q3 10-Q Note 5. Life: 10-K: shorter of remaining lease term or up to 12 years; 5 is an assumed floor

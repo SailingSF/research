@@ -1,0 +1,20 @@
+facility,kind,amount_bn,as_of,maturity,rate,repaid_from,source_url,note
+DDTL 1.0,recourse,1.139,2026-09-30,2028-03-31,0.15,contracts,https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm,Delayed draw term loan; amortizes from customer contracts. Q3 10-Q Note 10 (effective rate)
+DDTL 2.0,recourse,2.796,2026-09-30,2030-08-31,0.11,contracts,https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm,Q3 10-Q Note 10
+DDTL 2.1,recourse,2.494,2026-09-30,2031-03-31,0.09,contracts,https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm,Q3 10-Q Note 10
+DDTL 3.0,recourse,2.323,2026-09-30,2030-08-31,0.09,contracts,https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm,Q3 10-Q Note 10
+DDTL 5.0,recourse,2.749,2026-09-30,2031-11-30,0.09,contracts,https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm,SOFR + 4.50%; monthly from Nov 2026. Q3 10-Q Note 10
+DDTL 5.5,recourse,1.555,2026-09-30,2031-09-30,0.11,contracts then re-lease,https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm,"Term SOFR + 5.50%; $2.6B facility, draws to Dec 31 2026, monthly from Feb 2027. ~3-year contracts against ~5-year debt (Aug 10 2026 release)"
+DDTL 4.0,non-recourse,4.583,2026-09-30,2032-03-31,0.07,contracts,https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm,"Meta-backed SPV loan ($8.5B facility): $2.2B floating (SOFR + 2.25%) + $2.4B fixed (Treasury + 2.00%). Q3 10-Q Note 10"
+2030 Senior Notes 9.25%,holding-company bullet,2.0,2026-09-30,2030-06-01,0.0925,refinance,https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm,Unsecured
+2031 Senior Notes 9.00%,holding-company bullet,1.75,2026-09-30,2031-02-01,0.09,refinance,https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm,Unsecured
+2031 Senior Notes 9.75%,holding-company bullet,2.75,2026-09-30,2031-10-01,0.0975,refinance,https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm,Unsecured
+2032 Senior Notes 9.625%,holding-company bullet,1.25,2026-09-30,2032-07-15,0.09625,refinance,https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm,Unsecured
+2032 EUR Senior Notes 8.50%,holding-company bullet,2.272,2026-09-30,2032-07-15,0.085,refinance,https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm,"EUR 2.0B, USD equivalent at Sep 30; swapped to USD (cross-currency swap, Jun 2026)"
+2031 Convertible Notes 1.75%,holding-company bullet,2.588,2026-09-30,2031-12-15,0.0175,refinance or convert,https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm,Issued Dec 2025
+2032 Convertible Notes 1.75%,holding-company bullet,4.0,2026-09-30,2032-10-01,0.0175,refinance or convert,https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm,Issued Apr 2026; conversion price ~$119.60
+2033 Convertible Notes 2.875%,holding-company bullet,4.2,2026-09-30,2033-04-01,0.02875,refinance or convert,https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm,Issued Sep 2026; conversion price ~$97.85
+Revolving Credit Facility,holding-company bullet,1.2,2026-09-30,2029-11-30,0.07,refinance,https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm,Drawn amount at Sep 30; due Nov 2029
+OEM and software financing,recourse,6.891,2026-09-30,2030-07-31,0.10,vendor terms,https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm,Dec 2026 - Jul 2030 maturities
+OEM and software financing (non-recourse),non-recourse,0.77,2026-09-30,2028-08-31,0.09,vendor terms,https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm,Oct 2026 - Aug 2028
+Magnetar loan,recourse,0.195,2026-09-30,2029-01-31,0.12,refinance,https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm,~12%

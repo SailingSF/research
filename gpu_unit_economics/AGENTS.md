@@ -3,84 +3,74 @@
 ## What this is
 Research + charts for a goodatinvesting.com post: **"The unit economics of AI chips"** (working title; evolved from *"What does one GPU earn?"*).
 
-The post starts from the hardware itself—what an AI chip costs, what useful work it produces (`tokens/sec` and `FLOPs/sec`), what it rents and resells for, how fast it pays back, and when power-constrained math forces retirement—then compares **Nvidia vs. AMD vs. custom ASICs (Google TPUs, AWS Trainium)** on capex, efficiency, and **fungibility**, and finishes with **CoreWeave** as the leveraged neocloud capstone (and **Anthropic** as the multi-chip buyer reference).
+The post follows a **hardware-first** arc: start from the silicon and the rack—what an AI chip costs, what useful work it produces (`tokens/sec` and `FLOPs/sec`), what it rents and resells for, how fast it pays back, and when power-constrained math forces retirement—then compare **Nvidia vs. AMD vs. custom ASICs (Google TPUs, AWS Trainium)** on capex, the "Nvidia margin tax," and **fungibility**, and finish with **CoreWeave** as the leveraged neocloud capstone (contrasted with **Anthropic** as the multi-chip buyer reference).
 
-Originally split out of `../gpu_bonds` (its notebook 10). Existing CoreWeave + Nvidia rent/resale analysis lives in `gpu_unit_economics.ipynb` (§1–§9); we may also pull sourced customer/deal data from `../anthropic_ipo` (e.g. `data/compute_capacity.csv`, `07_chip_mix.ipynb`, `05_token_economics.ipynb`) when comparing rented GPUs against leased/owned TPUs and Trainium—always copying or citing provenance and as-of dates explicitly.
+Originally split out of `../gpu_bonds` (its notebook 10). Existing CoreWeave + Nvidia rent/resale analysis lives in `gpu_unit_economics.ipynb` (§1–§9); keep it intact as the baseline. We also pull sourced buyer/deal data from `../anthropic_ipo` (e.g. `data/compute_capacity.csv`, `07_chip_mix.ipynb`, `05_token_economics.ipynb`) when comparing rented GPUs against leased/owned TPUs and Trainium—always citing provenance and as-of dates explicitly.
 
 ## Audience and tone
-Technical readers who understand AI/tech and hardware deeply, but are **not** finance pros.
-- Explain the finance (margin, IRR, coverage, discounting, recourse, collateral/LTV, depreciation drag) in plain language; don't explain GPUs, CUDA, HBM, or transformers.
+Readers who are smart and curious about AI/investing, including technical readers, but **not** necessarily deep in chip hardware or finance.
+- Explain both the finance (margin, IRR, debt amortization, coverage, recourse, collateral/LTV, depreciation drag) and non-obvious hardware/datacenter mechanics (MFU, HBM bandwidth vs. compute, PUE, direct-to-chip liquid cooling) in plain English—clear enough for an average reader without dumbing down the math.
 - Dry, skeptical, willing to say the quiet part out loud. Jokes are a garnish, not a substitute for sourced numbers.
 - Separate spec-sheet marketing from measured real-world throughput (MFU, latency-constrained `tokens/sec`) and actual executed prices.
 
 ---
 
-## Research plan & post arc
+## Research plan & 4-step post arc
 
-### Editorial structure (Hardware-first, CoreWeave as capstone)
-1. **Baseline single-GPU unit economics (done in `gpu_unit_economics.ipynb` §1–§3, to expand):** Rent history, new vs. used resale, running costs, and payback—expanded from 8-GPU air-cooled HGX boxes to include liquid-cooled rack-scale systems (`GB200`/`GB300 NVL72`), spares, and failure overhead.
-2. **Breaking every chip down to `tokens/sec` and `FLOPs/sec` (Track 3):** Normalize Nvidia, AMD, TPU, and Trainium to real useful work (`$/M tokens`, `$/effective PFLOP-hr`, `tokens/sec per MW`), derive equilibrium rent decay from first principles, and compute the economic retirement crossover (when ripping out a working chip beats keeping it plugged into a scarce MW).
-3. **Nvidia vs. AMD vs. custom ASICs — the "Nvidia tax" & fungibility test (Tracks 1 & 2):**
-   - Compare capex/MW, rent/MW, payback, and depreciation drag when you strip out Nvidia's ~70–75% gross margin (TPUs/Trainium) vs. buying cheaper rival GPUs (AMD MI300X/MI325X/MI355X).
-   - **Test the fungibility thesis** empirically (today) and form an explicit opinion on whether Nvidia stays more fungible (tomorrow).
-4. **CoreWeave as the leveraged real-world capstone (distilled from `gpu_unit_economics.ipynb` §4–§9):** What happens when you finance Nvidia GPUs with $47.5B of debt—margin vs. cost of debt, contract timing, second-life exposure, and whether rival ASICs + NVL72 lock-in cap that second life. Pull Anthropic's ~15.6 GW multi-chip fleet (`../anthropic_ipo`) as the buyer-side contrast.
+The research plan maps **1-to-1** to four modular notebooks (`01`–`04`), which will feed a single post-thread notebook (`research.ipynb`) once the final outline is locked.
 
-### Track 1 — Competing architectures: landlord, buyer, and lender economics
-- **AMD Instinct (`MI300X`, `MI325X`, `MI355X`, plus `MI250` for aging):**
-  - Pull and analyze weekly rents and provider counts already cached in `data/gpu_prices/getdeploying_weekly.csv` (early check: Nov 2025 → Nov 2026, `H100` on-demand +31% to $3.91 across 46 providers and `B200` +55% to $8.50 across 25 providers, while `MI300X` was flat at $2.99 across 7 providers and `MI325X` sits at $3.17 across 3 providers).
-  - Gather new/server capex, system power draw, and used/broker quotes (or confirm absence of a used market).
-  - Compute per-GPU and per-MW payback at 90% and 60% utilization vs. H100/H200/B200: does a cheaper AMD box actually earn higher landlord IRR, or do lower rent/utilization and missing debt financing erase the hardware discount?
-- **Google TPUs (`v5p`, `v6e`, `v7 Ironwood`) & AWS Trainium (`Trainium2`, `Trainium3`):**
-  - Estimate BOM / all-in system cost per MW (from SemiAnalysis, Broadcom/Google/AWS disclosures, and `../anthropic_ipo/data/compute_capacity.csv` where leased/owned ASIC deals land around ~$4–11M/MW-yr before power/buildings vs. ~$16–40M/MW-yr for rented Nvidia GPUs).
-  - Quantify the **Nvidia margin effect**: how much of a neocloud's capex/MW and depreciation drag is Nvidia's ~70–75% gross margin, and how much lower a hyperscaler's break-even `$/token` is in a 2029–2031 glut.
-  - Assess how hyperscaler ASIC supply caps the second-life rent of paid-off Nvidia fleets.
+### Step 1 (`01_nvidia_and_rack_scale.ipynb`) — Baseline single-GPU & liquid-cooled rack-scale economics — **DONE**
+- **Scope:** Establish and verify single-GPU and rack-scale unit economics across air-cooled 8-GPU HGX boxes (`A100`, `H100`, `H200`, `B200`, `B300`) and liquid-cooled 72-GPU rack-scale systems (`GB200`/`GB300 NVL72`).
+- **Completed deliverables:**
+  - All-in deployed capex per GPU and per MW IT (`$29.5M–$44.0M/MW`), explaining CoreWeave's Q3 equipment/MW jump toward `$31.8M/MW` (`charts/01_capex_per_mw.png`).
+  - True running-cost anatomy: air vs. direct-to-chip liquid colocation (`$172.50` vs. `$220/kW-mo`), PUE (`1.30` vs. `1.15`), cluster failure rates (Meta Llama 3 16k-GPU MTBF), and the **spare-GPU tax** (`4%` HGX vs. Meta Prometheus `13%` NVL72 = `+14.9%` extra hardware & opex per billable GPU) (`charts/01_running_cost_anatomy.png`).
+  - Honest 2026 take-or-pay payback bridge for `GB300 NVL72` incorporating `8.7%` debt interest and bulk-discount sensitivity (`charts/01_payback_bridge.png`).
+  - Plain-English bottom-up TCO verification matching SemiAnalysis InferenceX hyperscaler owned TCO within `+5.2%` average (`0%`–`+2.5%` on H100/B200/GB200), plus a 5-step `B200` cost waterfall bridging hyperscaler (`$1.72/hr`) to neocloud break-even (`$2.91/hr`) (`charts/01_tco_verification.png`).
+  - Outputs: `data/rack_economics.csv`, `data/reliability_overhead.csv`, `data/01_unit_economics_verified.csv`.
 
-### Track 2 — Rack-scale hardware shift & the fungibility test
-- **Air-cooled 8-GPU HGX vs. liquid-cooled 72-GPU NVL72 (`GB200`/`GB300`):**
-  - Model true rack-scale capex/MW (compute trays, Grace CPUs, NVLink switch trays, CDUs/manifolds, liquid-cooled colo rent, PUE ~1.1–1.2 vs. 1.3). Check whether this explains CoreWeave's Q3 jump from $26.5M/MW to $31.8M/MW.
-  - Incorporate real-world fleet overhead missing from single-GPU math: failure rates (e.g., Meta Llama 3 16k-GPU reliability data, NVL72 rack-level failure domains), spare-node ratios (5–10%), and maintenance capex.
-- **Fungibility test — is Nvidia actually more fungible, and will that continue?**
-  - *Empirical test today* (measure, don't assume):
-    1. **Rental market breadth:** provider count and spot/reserved liquidity on GetDeploying & Ornn (Nvidia vs. AMD vs. Gaudi vs. cloud-only ASICs).
-    2. **Secondary hardware liquidity:** number of brokers quoting used parts, bid-ask dispersion, and recovery % of all-in system cost.
-    3. **Financeability / collateral terms:** how debt markets price each architecture (CoreWeave DDTL advance rates/spreads on Nvidia vs. AMD financing terms vs. Broadcom/supplier-guaranteed TPU SPVs vs. hyperscaler balance sheets).
-    4. **Customer portability:** how many distinct buyers can absorb a cluster when an anchor contract expires.
-  - *Forward-looking opinion (will Nvidia stay more fungible?)* — explicitly weigh both sides and take a clear view:
-    - **Forces eroding Nvidia's fungibility:** (a) physical/facility lock-in of 120–140 kW liquid-cooled NVL72 racks (far fewer tier-2 datacenters can take a used NVL72 rack than an 8-GPU H100 server); (b) software portability layers (`PyTorch`, `JAX`, `vLLM`, `SGLang`, `Triton`) reducing CUDA switching costs for inference; (c) externalized ASIC ecosystems (Google/Broadcom TPU deals with Anthropic et al.) expanding the buyer pool for non-Nvidia silicon.
-    - **Forces preserving Nvidia's fungibility:** broad enterprise/startup/neocloud demand for second-life inference, CUDA/NCCL/TensorRT ecosystem inertia, and established lender/collateral underwriting.
+### Step 2 (`02_tokens_and_flops.ipynb`) — Breaking every chip down to `tokens/sec` and `FLOPs/sec` — **DONE**
+- **Scope:** Normalize 16 chips across `NVIDIA`, `AMD`, `Google TPU`, and `AWS Trainium` to real useful work (`FLOPs/sec` and `tokens/sec`), derive first-principles equilibrium rents, and formalize the power-slot retirement rule.
+- **Completed deliverables:**
+  - Dense spec normalization per MW (`TFLOPs/MW` and `HBM PB/s per MW`) stripped of 2:4 marketing sparsity (`charts/02_chip_specs_per_mw.png`).
+  - Training economics: MFU-adjusted effective `PFLOP-hr` and `$/effective PFLOP-hr` across owned TCO and market rents (`charts/02_training_flops_cost.png`).
+  - Inference economics: measured `tokens/sec` and `$/M tokens` across MLPerf Inference v5.1/v6.0 (`Llama 2 70B`, `DeepSeek-R1 671B`) and SemiAnalysis InferenceX iso-interactivity benchmarks (`B200` vs. `MI355X`, `TPU v7 Ironwood` vs. `B200`/`B300`), highlighting memory-bandwidth vs. compute ceilings and latency-tail divergence (`charts/02_inference_tokens_cost.png`).
+  - Throughput-parity rents vs. observed Ornn/GetDeploying prices to isolate shortage distortions (`H200` 2.1× rent premium over `H100`, `MI325X`/`MI355X` ecosystem discounts) (`charts/02_parity_rent.png`).
+  - First-principles economic retirement crossover: cash-cost floor and power-slot opportunity-cost replacement rule under faster generational cadences (`charts/02_retirement_crossover.png`).
+  - Outputs: `data/chip_benchmarks.csv`, `data/inference_measured.csv`, `data/02_tokens_and_flops.csv`.
 
-### Track 3 — Breaking every chip down to `tokens/sec` and `FLOPs/sec`
-- Build a unified chip-economics table (`data/chip_benchmarks.csv`, every figure sourced with workload, precision, batch/latency conditions, and as-of date) across `A100`, `H100`, `H200`, `B200`, `GB200`/`GB300 NVL72`, `MI300X`, `MI325X`, `MI355X`, `TPU v5p/v6e/Ironwood`, and `Trainium2/3`:
-  - **Training (`FLOPs/sec`):** peak vs. realistic **effective FLOPs/sec** (spec TFLOPs × realistic MFU at BF16/FP8/FP4), effective `PFLOP-hr per $` (capex & rental), and `effective TFLOPs per MW`.
-  - **Inference (`tokens/sec`):** measured throughput at fixed model(s) and interactivity/latency targets (e.g. InferenceMAX, Artificial Analysis, MLPerf, SemiAnalysis), `$/M tokens` (at rental price and at TCO), `tokens/sec per MW`, and HBM capacity/bandwidth ceilings (to show where inference is memory-bandwidth-bound vs. compute-bound).
-- **First-principles rent decay & retirement crossover:**
-  - Compute **throughput-parity rent** for every older/rival chip relative to a frontier chip (adjusting for power + colo per token) and compare against observed Ornn/GetDeploying prices to isolate shortage distortions (e.g., H200's 2.1× rent premium over H100).
-  - Formalize the **power-slot retirement rule**: a chip is retired not when it breaks, but when `(new chip net cash/MW − annualized capex/MW) > old chip net cash/MW` (or when old-chip power+colo per token exceeds new-chip all-in cost per token). Test whether faster annual cadences (Hopper → Blackwell → Rubin) shorten the 8.3-year historical life from §7.
+### Step 3 (`03_architectures_and_fungibility.ipynb`) — Competing architectures, the "Nvidia tax," and the fungibility test — **DONE**
+- **Scope:** Compare **Nvidia vs. AMD vs. custom ASICs (Google TPUs, AWS Trainium)** through the landlord, buyer, and lender lenses, quantify the "Nvidia margin tax," and run an empirical + forward-looking **fungibility test**.
+- **Completed deliverables:**
+  1. **AMD Instinct landlord economics & the cheap-chip trap (`charts/03_amd_landlord_economics.png`):** 55-week `GetDeploying` trajectories (Nov 2025 → Nov 2026: `H100` +31%, `H200` +38%, `B200` +55% vs. `MI300X` −0.2% flat at `$2.99`, `MI325X` `$3.17` < `H100`) and Step 1-consistent 6-yr neocloud IRR & debt payback (`MI300X` `-13.7%` IRR, `MI325X` `-9.2%` IRR at SemiAnalysis retail; `MI355X` `+10.8%` at 85% util flipping to `-4.7%` at 65% util vs. `B200` `+21.5%` / `+7.3%`).
+  2. **The "Nvidia tax" & 2030 ASIC token-price floor (`charts/03_nvidia_margin_tax.png`):** Decomposed deployed capex/MW using audited SEC Q3 2026/FY27 gross margins (`NVDA 74.8%`, `AMD 53.9%`, `AVGO 69.1%`) and Epoch AI/SemiAnalysis BOMs (`$18.8M–$25.9M/MW` Nvidia margin = `58–64%` of capex vs. `$18.6M/MW` internal `TPU v7` / `$14.7M/MW` `Trainium2`); proved Google's `$0.031/M` `TPU v7` floor (`3.0×` below neocloud `B200` break-even) caps a *paid-off* `B200` at `$0.98–$1.15/hr` gross (`$0.19–$0.36/hr` net after `$0.79/hr` opex), anchored to Anthropic's ~15.6 GW multi-chip fleet (`../anthropic_ipo/data/compute_capacity.csv`).
+  3. **Empirical 4-axis fungibility test (`charts/03_fungibility_empirical.png`):** Measured rental breadth (`46 OD/13 spot` `H100` vs. `3–7 OD/0–2 spot` AMD vs. `2–5 OD/0–1 spot` `NVL72`), secondary broker depth (`4/4` brokers & `75–85%` 24-mo retention on `H100` vs. `2/4` "thin/volatile" on `MI300X` & `0` on `NVL72`/ASICs), debt collateral, and portability (`Nvidia HGX` `9.1/10`, `Nvidia NVL72` `4.8/10`, `AMD` `3.8/10`, `Google TPU` `2.4/10`, `AWS Trainium` `1.1/10`).
+  4. **Collateral & vendor backstops (`charts/03_collateral_and_backstops.png`):** Audited 9 disclosed 2025–2026 financing deals (`$63B` Broadcom RVG TPU SPV, `$8.5B` CoreWeave Meta SPV, `$6.3B` Nvidia backstop, `$2.6B` CoreWeave `DDTL 5.5` 2-yr unbacked re-lease tail, `$300M` AMD Crusoe rent-back, `160M` OpenAI warrants, `$5B` Anthropic equity, terminated Fermi/TensorWave support).
+  5. **Forward-looking fungibility verdict (`charts/03_fungibility_outlook.png`):** Uptime Institute 2026 survey (`91%` modal `≤19 kW`, `<4%` of U.S. DCs able to host `100+ kW` racks, `<1%` standard) shows `NVL72` breaks physical resale fungibility while `SGLang-TorchTPU`, `vLLM`, and externalized TPUs narrow the inference gap; Nvidia keeps **in-place cloud fungibility** through 2030 (`~8/10`), not physical rack salvage (`~3.8/10`).
+  - Outputs: `data/architecture_costs.csv`, `data/fungibility.csv`, `data/chip_financing.csv`, `data/dc_rack_density.csv`, `data/03_architectures_and_fungibility.csv`, `charts/03_*.png`.
 
-### Track 4 — Closing baseline data gaps & non-CoreWeave checks
-- [ ] **Multi-year old-chip rent history & AWS P3 status:** verify whether AWS still runs V100s (>9 yrs) and collect multi-year A100/V100 rental history (2022–2026) to test second-life rent across a full cycle, not just one shortage year.
-- [ ] **Refresh & expand `data/gpu_units.csv`:** update Jun–Sep 2026 dealer quotes; add `B300`, `GB200`/`GB300 NVL72`, `MI300X`/`MI325X`/`MI355X`, and `TPU`/`Trainium` system cost & power estimates.
-- [ ] **Non-CoreWeave sanity checks:** collect at least one distressed/auction GPU liquidation comp (if available) plus a compact comp table of peer neoclouds (e.g. Nebius, IREN) and hyperscaler server depreciation lives (MSFT, META, GOOGL, AMZN 5–6 yr schedules).
-- [ ] **Carryover CoreWeave items:** track Q4 equipment/MW ($26.5M vs. $31.8M), DDTL 5.5 credit terms, and 2027 renewal pricing against management's ~$5.05/GPU-hr implied plan.
+### Step 4 (`04_coreweave_capstone.ipynb`) — CoreWeave leveraged capstone & closing baseline data gaps — **NEXT**
+- **Scope:** Distill CoreWeave's leveraged neocloud case (`gpu_unit_economics.ipynb` §4–§9) as the real-world financial test of Steps 1–3, contrast it with Anthropic's buyer-side multi-chip fleet, and close remaining baseline data gaps.
+- **Planned deliverables:**
+  - **CoreWeave real-world stress test:** $47.5B debt stack (`data/crwv_debt.csv`), margin vs. cost of debt, 2027–2028 contract expirations (`130k` + `170k` GPUs), second-life escape math stressed by Step 1–3 findings (NVL72 capex/MW & stranded-rack salvage risk, Step 2 faster retirement crossover, Step 3 hyperscaler ASIC `$/token` floor).
+  - **Buyer-side contrast:** Anthropic's ~15.6 GW multi-chip fleet (`../anthropic_ipo/data/compute_capacity.csv`) showing why frontier buyers rent Nvidia for speed today (~$50M/MW-yr spot) while shifting 2027+ base load to leased TPUs/Trainium/Helios.
+  - **Closing remaining data gaps:**
+    - [ ] Multi-year old-chip rent history (2022–2026 `A100`/`V100`) & AWS P3 (`V100`) live-status verification.
+    - [ ] Non-CoreWeave sanity checks: peer neocloud comp table (Nebius, IREN, Lambda/Crusoe where disclosed), hyperscaler server depreciation lives (`MSFT`, `META`, `GOOGL`, `AMZN` 5–6 yr schedules), and any available distressed/auction GPU liquidation comp.
+    - [ ] Carryover CoreWeave items: Q4 equipment/MW (`$26.5M` vs. `$31.8M`), DDTL 5.5 credit terms, and 2027 renewal pricing vs. management's `~$5.05/GPU-hr` implied plan.
 
 ---
 
 ## Layout and conventions
-- **Existing baseline:** `gpu_unit_economics.ipynb` holds the original §1–§9 analysis (Nvidia rents/resale/payback + CoreWeave deep dive) and saves the 9 current charts plus `data/gpu_economics.csv`. Keep it intact as we build out the new tracks.
-- **Modular expansion (build status):** focused numbered notebooks—one analytical subject each—feeding a single post-thread notebook (`research.ipynb`) once the final outline is locked:
-  - `01_nvidia_and_rack_scale.ipynb` — **DONE** (verified HGX vs. NVL72 capex/MW, liquid colo & Meta Prometheus 13% spare-GPU tax, GB300 payback bridge, and bottom-up verification matching SemiAnalysis TCO within +5.2% & CoreWeave Q3 10-Q; outputs `data/01_unit_economics_verified.csv` + `charts/01_*.png`)
-  - `02_tokens_and_flops.ipynb` — **DONE** (16-chip dense FLOPs & HBM bandwidth/MW, MFU-adjusted training `$/effective PFLOP-hr`, MLPerf & SemiAnalysis InferenceX measured `tokens/sec` & `$/M tokens`, throughput-parity rents, and economic retirement crossover; outputs `data/02_tokens_and_flops.csv` + `charts/02_*.png`)
-  - `03_architectures_and_fungibility.ipynb` — **NEXT** (AMD + TPUs/Trainium landlord/buyer/lender economics, Nvidia margin tax, empirical fungibility test & forward-looking view)
-  - `04_coreweave_capstone.ipynb` — **PENDING** (distilled from `gpu_unit_economics.ipynb` §4–§9 + Anthropic multi-chip buyer contrast)
-- Edit notebooks directly (no generator script). Every analysis notebook follows one reasoning thread:
+- **Existing baseline:** `gpu_unit_economics.ipynb` holds the original §1–§9 analysis (Nvidia rents/resale/payback + CoreWeave deep dive) and saves the 9 original charts plus `data/gpu_economics.csv`. Keep it intact.
+- **Edit notebooks directly (no generator script).** Every analysis notebook follows one reasoning thread:
   - **Opening cell:** the question; a numbered **Short answer** citing the § and chart for each point; a roadmap table (§ / question / chart); inputs and outputs.
   - **Each section:** heading phrased as a question; why we're asking, then the method in plain language; code, then the chart inline; **What this shows**, naming the chart file; **Next**.
   - **End:** findings by section, caveats, open items.
 - When a later section or notebook revises an earlier result, say so where the earlier claim is made.
 - `pull.py` refreshes every external feed (Ornn, GetDeploying, SEC XBRL for CRWV/EQIX/DLR, FRED SOFR, Yahoo CRWV) and merges into the caches. Ornn's free endpoint serves only ~3 months, so the cache is the record: never overwrite it.
-- Hand-entered inputs, each with an as-of date, source URL, and reliability/notes: `data/inputs.csv` (CoreWeave filings/calls and model assumptions, read with `v('key')`), `data/gpu_units.csv`, `data/gpu_rent_history.csv`, `data/gpu_lifespans.csv`, `data/customers.csv`, `data/fleet.csv`, `data/crwv_debt.csv`—plus new CSVs (`data/chip_benchmarks.csv`, `data/fungibility.csv`, etc.) as Tracks 1–4 are researched. Don't hardcode sourced figures in cells.
+- Hand-entered inputs, each with an as-of date, source URL, and reliability/notes: `data/inputs.csv` (CoreWeave filings/calls and model assumptions, read with `v('key')`), `data/gpu_units.csv`, `data/gpu_rent_history.csv`, `data/gpu_lifespans.csv`, `data/customers.csv`, `data/fleet.csv`, `data/crwv_debt.csv`, `data/rack_economics.csv`, `data/reliability_overhead.csv`, `data/chip_benchmarks.csv`, `data/inference_measured.csv`, `data/fungibility.csv`. Don't hardcode sourced figures in cells.
 - `data/crwv_debt.csv` splits debt by `kind`: contract-repaid loans (DDTLs, vendor financing) vs. `holding-company bullet` (notes, convertibles, revolver). §6 and §8–9 use the split so the bonds are counted once; §4–5 use all debt.
-- Every chart in `charts/` is saved by exactly one notebook/section. Headline numbers go to CSV handoffs (`data/gpu_economics.csv`, etc.).
+- Every chart in `charts/` is saved by exactly one notebook/section. Headline numbers go to CSV handoffs (`data/01_unit_economics_verified.csv`, `data/02_tokens_and_flops.csv`, `data/03_architectures_and_fungibility.csv`, etc.).
 - `common.py` holds the chart style only.
 
 ## Environment

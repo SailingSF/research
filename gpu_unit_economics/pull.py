@@ -5,6 +5,7 @@ Ornn's free endpoint serves only the last ~3 months, so the cache is the record.
 """
 import json
 import os
+import re
 from pathlib import Path
 
 import pandas as pd
@@ -46,6 +47,45 @@ def getdeploying():
     return f'{len(out)} rows to {out.date.max()}'
 
 
+def polymarket():
+    """Polymarket "<GPU> average rental price in <month>" ladders: P(monthly average Ornn index > strike).
+    One row per open strike per UTC day; a same-day rerun replaces that day's rows. Prices are not clean probabilities
+    (long-dated tails look inflated), and markets that have closed drop out of later snapshots.
+    """
+    path = D / 'gpu_prices/polymarket_rent_ladders.csv'
+    now = pd.Timestamp.now(tz='UTC')
+    events, page, more = {}, 1, True
+    while more:
+        r = requests.get('https://gamma-api.polymarket.com/public-search',
+                         params={'q': 'average rental price', 'limit_per_type': 50, 'page': page}, timeout=60)
+        r.raise_for_status()
+        j = r.json()
+        events.update({e['slug']: e for e in j.get('events') or []})
+        more, page = j['pagination']['hasMore'], page + 1
+    rows = []
+    for slug, e in events.items():
+        title = re.match(r'(\w+) average rental price in (\w+ \d{4})', e['title'])
+        if not title or e['closed']:
+            continue
+        for m in e['markets']:
+            if m.get('closed'):
+                continue
+            strike = re.fullmatch(r'Above \$([\d.]+)', m['groupItemTitle'])
+            assert strike and 'Ornn' in m['description'], (slug, m['groupItemTitle'])  # rules changed: look before caching
+            rows.append({'snapshot_date': f'{now:%Y-%m-%d}', 'pulled_at': f'{now:%Y-%m-%dT%H:%MZ}', 'gpu': title[1],
+                         'month': f'{pd.to_datetime(title[2], format="%B %Y"):%Y-%m}', 'strike_usd_hr': float(strike[1]),
+                         'bid': m.get('bestBid'), 'ask': m.get('bestAsk'), 'last': m.get('lastTradePrice'),
+                         'volume_usd': float(m.get('volume') or 0), 'liquidity_usd': float(m.get('liquidity') or 0),
+                         'slug': slug})
+    assert rows, 'no open Polymarket rental-price ladders found'
+    new = pd.DataFrame(rows)
+    old = pd.read_csv(path) if path.exists() else new.iloc[:0]
+    keys = ['snapshot_date', 'gpu', 'month', 'strike_usd_hr']
+    out = pd.concat([old, new]).drop_duplicates(keys, keep='last').sort_values(keys)
+    out.to_csv(path, index=False)
+    return f'{len(new)} strikes in {new.slug.nunique()} markets; {out.snapshot_date.nunique()} snapshot(s) cached'
+
+
 def sec(ticker, cik):
     """SEC XBRL company facts (full history each pull). Digital Realty files under its operating partnership's CIK since Q2 2026."""
     r = requests.get(f'https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json', headers=UA, timeout=60)
@@ -81,8 +121,8 @@ def equity(ticker):
 if __name__ == '__main__':
     for sub in ['gpu_prices', 'edgar', 'fred', 'equity']:
         (D / sub).mkdir(parents=True, exist_ok=True)
-    jobs = {**{f'Ornn {g}': (ornn, g) for g in ['A100_SXM4', 'H100_SXM', 'H200', 'B200']},
-            'GetDeploying': (getdeploying,),
+    jobs = {**{f'Ornn {g}': (ornn, g) for g in ['A100_SXM4', 'H100_SXM', 'H200', 'B200', 'B300']},
+            'GetDeploying': (getdeploying,), 'Polymarket': (polymarket,),
             **{f'SEC {t}': (sec, t, c) for t, c in {'CRWV': 1769628, 'EQIX': 1101239, 'DLR': 1494877}.items()},
             'FRED SOFR': (fred, 'SOFR'), 'Yahoo CRWV': (equity, 'CRWV')}
     for name, (fn, *args) in jobs.items():

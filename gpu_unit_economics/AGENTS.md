@@ -64,13 +64,14 @@ The research plan maps **1-to-1** to four modular notebooks (`01`–`04`), which
 ---
 
 ## Layout and conventions
+- `05_compute_curves.ipynb` (exploratory): Polymarket-implied GPU rent curves from the latest snapshot, chip pricing only; saves `charts/05_*.png` and `data/05_compute_curves.csv`. What goes into `04` is decided separately.
 - **Existing baseline:** `gpu_unit_economics.ipynb` holds the original §1–§9 analysis (Nvidia rents/resale/payback + CoreWeave deep dive) and saves the 9 original charts plus `data/gpu_economics.csv`. Keep it intact.
 - **Edit notebooks directly (no generator script).** Every analysis notebook follows one reasoning thread:
   - **Opening cell:** the question; a numbered **Short answer** citing the § and chart for each point; a roadmap table (§ / question / chart); inputs and outputs.
   - **Each section:** heading phrased as a question; why we're asking, then the method in plain language; code, then the chart inline; **What this shows**, naming the chart file; **Next**.
   - **End:** findings by section, caveats, open items.
 - When a later section or notebook revises an earlier result, say so where the earlier claim is made.
-- `pull.py` refreshes every external feed (Ornn, GetDeploying, SEC XBRL for CRWV/EQIX/DLR, FRED SOFR, Yahoo CRWV) and merges into the caches. Ornn's free endpoint serves only ~3 months, so the cache is the record: never overwrite it.
+- `pull.py` refreshes every external feed (Ornn, GetDeploying, Polymarket GPU rent ladders into `data/gpu_prices/polymarket_rent_ladders.csv`, SEC XBRL for CRWV/EQIX/DLR, FRED SOFR, Yahoo CRWV) and merges into the caches. Ornn's free endpoint serves only ~3 months, so the cache is the record: never overwrite it.
 - Hand-entered inputs, each with an as-of date, source URL, and reliability/notes: `data/inputs.csv` (CoreWeave filings/calls and model assumptions, read with `v('key')`), `data/gpu_units.csv`, `data/gpu_rent_history.csv`, `data/gpu_lifespans.csv`, `data/customers.csv`, `data/fleet.csv`, `data/crwv_debt.csv`, `data/rack_economics.csv`, `data/reliability_overhead.csv`, `data/chip_benchmarks.csv`, `data/inference_measured.csv`, `data/fungibility.csv`. Don't hardcode sourced figures in cells.
 - `data/crwv_debt.csv` splits debt by `kind`: contract-repaid loans (DDTLs, vendor financing) vs. `holding-company bullet` (notes, convertibles, revolver). §6 and §8–9 use the split so the bonds are counted once; §4–5 use all debt.
 - Every chart in `charts/` is saved by exactly one notebook/section. Headline numbers go to CSV handoffs (`data/01_unit_economics_verified.csv`, `data/02_tokens_and_flops.csv`, `data/03_architectures_and_fungibility.csv`, etc.).

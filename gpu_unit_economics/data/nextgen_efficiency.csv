@@ -1,0 +1,7 @@
+generation,launch_date,rack_kw_it,gpus_per_rack,dense_fp4_or_best_tflops_gpu,hbm_bw_tbs_gpu,pflops_per_mw_it,bw_pb_per_mw_it,as_of,source_url,note
+A100 HGX,2020-06-01,6.5,8,312,2.04,384.0,2.51,2026-11-24,https://aicomputetracker.com/accelerators.csv,"BF16/FP16 dense (no FP8/FP4); 6.5 kW IT / 8 GPUs"
+H100 HGX,2022-10-01,10.2,8,1979,3.35,1552.2,2.63,2026-11-24,https://inferencex.semianalysis.com/chips/h100,"FP8 dense (no FP4); 10.2 kW IT / 8 GPUs"
+GB200 NVL72,2024-11-01,132.0,72,10000,8.00,5454.5,4.36,2026-11-24,https://inferencex.semianalysis.com/chips/gb200-nvl72,"First native NVFP4 dense (10 PF/GPU, 8 TB/s HBM3e); 132 kW IT rack"
+GB300 NVL72,2025-07-01,140.0,72,15000,8.00,7714.3,4.11,2026-11-24,https://inferencex.semianalysis.com/chips/gb300-nvl72,"NVFP4 dense (15 PF/GPU, 8 TB/s HBM3e); 140 kW IT rack"
+Vera Rubin NVL72,2026-08-01,207.0,72,35000,19.44,12173.9,6.76,2026-10-31,https://usd.ai/blog/vera-rubin,"Oct 2026 NVIDIA datasheet: 187 kW Max-Q / 227 kW Max-P (207 kW mid); 35 PF dense NVFP4 training (50 PF sparse inf) per GPU; 1,400 TB/s rack HBM4 = 19.44 TB/s/GPU -> 1.58x GB300 dense PF/MW and 1.64x HBM4 BW/MW"
+Rubin Ultra (GTC 25 Target),2028-01-01,600.0,144,100000,31.94,24000.0,7.67,2026-11-12,https://www.insidedeeptech.com/nvidia-rubin-ultra-kyber-nvl576-full-guide/,"GTC 2025 roadmap target (Kyber NVL144/576, 600 kW, 4-die 100 PF FP4, 4.6 PB/s rack HBM4E); SemiAnalysis/Tom's Hardware report potential slip to 2028 and 2-die/lower-HBM rescoping"

@@ -1,21 +1,19 @@
 section,finding,verified_figure,source_file
-§1 · Rack & Spares (01),GB300 NVL72 all-in deployed capex,$40.7M/MW street ($33.6M bulk),data/01_unit_economics_verified.csv
-§1 · Rack & Spares (01),NVL72 spare-GPU tax & liquid opex,13.0% spares (+14.9% cost); $4.87M–$5.32M/MW-yr,data/01_unit_economics_verified.csv
-§1 · Rack & Spares (01),GB300 2026 contract payback (8.7% debt),3.6 yrs street (2.8 yrs bulk) vs 4.7 yrs norm. retail,data/01_unit_economics_verified.csv
-§1 · Rack & Spares (01),B200 hyperscaler vs neocloud break-even,$1.72/hr vs $2.91/hr (+69%),data/01_unit_economics_verified.csv
-§2 · Tokens & Physics (02),Owned training cost collapse (5 yrs),$5.95 (A100) -> $0.58 (TPU v7 ext) / $0.50 int,data/02_tokens_and_flops.csv
-§2 · Tokens & Physics (02),Frontier MoE inference head-to-head,MI355X −14% to −20% vs B200 (mid); B200 2.16× @ 230 tps; TPU v7 −19% to −43% FP8,data/inference_measured.csv
-§2 · Tokens & Physics (02),Paid-off A100 cash opex vs new B200 all-in,$0.089/M tok vs $0.062/M neocloud ($0.037/M hyperscaler),data/02_tokens_and_flops.csv
-§2 · Tokens & Physics (02),Economic retirement clock (post-FP4 bet),3.6 yrs @ 44%/yr (2.4 yrs tight) -> 5.0–7.2 yrs @ 20–30%/yr,data/02_tokens_and_flops.csv
-§3 · Forward Curves (05+04),9-yr historical rent decay (CCIR V100),−15.3%/yr nominal (−19.2%/yr real); Verda $0.14–$0.17 vs frozen AWS $3.06,data/depreciation_and_decay.csv
-§3 · Forward Curves (05),Polymarket H100 forward curve (Nov 29),2027 holds $2.92–$3.04 -> Dec '28 $1.87 (IQR $0.88–$3.34),data/05_compute_curves.csv
-§3 · Forward Curves (05),Polymarket B200 forward curve (Nov 29),Dec '26 $9.43 -> Dec '28 $5.42 (-24.5%/yr; IQR $2.55–$9.38),data/05_compute_curves.csv
-§4 · Silicon & Fungibility (03),AMD neocloud IRR trap (normalized retail),"MI300X -13.7%, MI325X -9.2%, MI355X +10.8% @ 85% / -4.7% @ 65%",data/03_architectures_and_fungibility.csv
-§4 · Silicon & Fungibility (03),Nvidia 74.8% margin tax & 2030 ASIC floor,$18.8M–$25.9M/MW (58–64% capex); TPU v7 caps paid-off B200 @ $0.98–$1.15/hr,data/03_architectures_and_fungibility.csv
-§4 · Silicon & Fungibility (03),NVL72 physical fungibility split (Uptime),HGX 9.1/10 vs NVL72 4.8/10 (<4% US DCs host 100+ kW; 91% modal <=19 kW),data/dc_rack_density.csv
-§5 · Credit Verdict (03+04),SpaceX $44B Saturn A-3 (A3/A-) GPU SPV,"8.26% / +345 bp (+264 vs Single-A, +120 vs BB, +145 vs SpaceX 2031)",data/ai_credit_spreads.csv
-§5 · Credit Verdict (03+04),Systemic AI SPV tax & distress reality,+86 to +145 bp across SpaceX/Meta/Oracle; Amazon 6->5 yr (−$1.0B); H100 41% forced / NVL72 0,data/depreciation_and_decay.csv
-§6 · CoreWeave vs Anthropic (04),CRWV bifurcated debt & peer comps,$25.5B loans ~par vs $22.0B HoldCo @ 17.7% (43.3c '32 conv); NBIS $24.9B > CRWV $24.6B,data/crwv_market_pricing.csv
-§6 · CoreWeave vs Anthropic (04),Steps 1–3 stress & Blackwell survival,2nd-life cash $28.8B -> $0.4B (−98.6%); needs 6.7–8.0 yrs (g<=17–21%/yr) or dies @ 2.36–3.56×,data/04_coreweave_capstone.csv
-§6 · CoreWeave vs Anthropic (04),Four escape lanes vs 10-Q lease overhang,Hopper BE $1.76/hr (+$8.0B @ $2.50); 500 MW +$22.3B; vs $80.4B–$97.3B DC leases,data/crwv_escape_lanes.csv
-§6 · CoreWeave vs Anthropic (04),Anthropic 2030 buyer-side fleet mix,$50.3M/MW-yr NVDA bridge (ends mid-2027) -> 14.9 GW by 2030 (74% ASICs),../anthropic_ipo/data/compute_capacity.csv
+§0 · Hook (All),Annual compute cost spread (1 MW),$50.3M/MW-yr (bridge) vs $7.5M/MW-yr (Google TPU v7) — 6.7×,charts/00_three_prices_of_a_mw.png
+§1 · Hardware Bill (01),GB300 NVL72 all-in deployed capex,$40.7M/MW street ($33.6M bulk),data/01_unit_economics_verified.csv
+§1 · Hardware Bill (01),NVL72 spare-GPU tax & liquid opex,13.0% spares (+14.9% cost); $4.87M–$5.32M/MW-yr,data/01_unit_economics_verified.csv
+§1 · Hardware Bill (01),GB300 2026 contract payback (8.7% debt),3.6 yrs street (2.8 yrs bulk) vs 4.7 yrs norm. retail,data/01_unit_economics_verified.csv
+§1 · Hardware Bill (01),B200 hyperscaler vs neocloud break-even,$1.72/hr vs $2.91/hr (+69%),data/01_unit_economics_verified.csv
+§2 · Silicon Physics (02),Per-MW spec leaders (dense only),"TPU v7 3,813 FP8 PF / 6.10 PB/s; B200–GB300 5,263–7,075 FP4 PF",data/02_tokens_and_flops.csv
+§2 · Silicon Physics (02),Owned training cost collapse (5 yrs),$5.95 (A100) -> $0.58 (TPU v7 ext) / $0.50 int; $0.70 GB200 FP4,data/02_tokens_and_flops.csv
+§2 · Silicon Physics (02),Frontier MoE inference head-to-head,MI355X −12% to −17% vs B200 (mid); B200 2.16× @ 230 tps; TPU v7 −19% to −43% FP8,data/inference_measured.csv
+§3 · Parity & Retirement (02),Paid-off A100 cash opex vs new B200 all-in,$0.089/M tok vs $0.062/M neocloud ($0.037/M hyperscaler),data/02_tokens_and_flops.csv
+§3 · Parity & Retirement (02),Economic retirement clock (post-FP4 bet),3.6 yrs @ 44%/yr (2.4 yrs tight) -> 5.0–7.2 yrs @ 20–30%/yr; Rubin 1.58× FP4 / 1.64× HBM4,data/nextgen_efficiency.csv
+§4 · Forward Curves (05+04),9-yr historical rent decay (CCIR V100),−15.3%/yr nominal (−19.2%/yr real); Verda $0.14–$0.17 vs frozen AWS $3.06,data/depreciation_and_decay.csv
+§4 · Forward Curves (05),Polymarket H100 & B200 forward curves,H100 2027 ~$2.92–$3.04 -> Dec '28 $1.87; B200 $9.43 -> $5.42 (-24.5%/yr),data/05_compute_curves.csv
+§4 · Forward Curves (New),Polymarket Dec '28 implied $/M tokens,"B200 $0.116 (p25 $0.055), H100 $0.136, B300 $0.152, H200 $0.280",data/00_forward_curve_economics.csv
+§4 · Forward Curves (New),24-mo forward-curve capex recovery (8.7%),"Med: B200 137%, B300 129%, H200 128%, H100 56% | p25: 21%–79%",data/00_forward_curve_economics.csv
+§5 · Silicon Tax (03),AMD neocloud IRR trap (normalized retail),"MI300X -13.7%, MI325X -9.2%, MI355X +10.8% @ 85% / -4.7% @ 65%",data/03_architectures_and_fungibility.csv
+§5 · Silicon Tax (03),Nvidia 74.8% margin tax & 2030 ASIC floor,$18.8M–$25.9M/MW (58–64% capex); TPU v7 caps paid-off B200 @ $0.98–$1.15/hr,data/03_architectures_and_fungibility.csv
+§6 · Buyer vs Landlord (04),Anthropic 2030 buyer-side fleet mix,"$50.3M/MW-yr NVDA bridge (ends mid-2027) -> 14.9 GW by 2030 (74% ASICs, 13% AMD, 12% NVDA)",../anthropic_ipo/data/compute_capacity.csv
+§6 · Buyer vs Landlord (04),CoreWeave 2027–33 2nd-life cash & 10-K life,"$28.8B -> $22.9B (opex) -> $3.0B (6yr) -> $0.4B (ASIC floor, −98.6%); Amazon cut AI life 6 -> 5 yrs (−$1.0B)",charts/00_buyer_vs_landlord_mirror.png

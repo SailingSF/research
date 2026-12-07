@@ -1,0 +1,11 @@
+density_band,kw_low,kw_high,modal_share_2025_pct,modal_share_2026_pct,peak_note,as_of,source_url
+1-3 kW,1,3,14,16,"Legacy enterprise server racks",2026-05-31,https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/UptimeInstitute.GlobalDataCenterSurvey.2026.pdf
+4-5 kW,4,5,30,28,"Traditional enterprise colocation",2026-05-31,https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/UptimeInstitute.GlobalDataCenterSurvey.2026.pdf
+6-7 kW,6,7,18,16,"Standard cloud/enterprise racks",2026-05-31,https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/UptimeInstitute.GlobalDataCenterSurvey.2026.pdf
+8-9 kW,8,9,10,11,"Modern general-purpose server racks",2026-05-31,https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/UptimeInstitute.GlobalDataCenterSurvey.2026.pdf
+10-14 kW,10,14,14,14,"Fits 8-GPU air-cooled HGX (A100 6.5kW, H100/H200 10.2kW, B200 14.3kW)",2026-05-31,https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/UptimeInstitute.GlobalDataCenterSurvey.2026.pdf
+15-19 kW,15,19,5,6,"High-density air-cooled (B300 HGX 15.0kW, MI300X/325X)",2026-05-31,https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/UptimeInstitute.GlobalDataCenterSurvey.2026.pdf
+20-29 kW,20,29,4,5,"Upper air-cooled limit / Rear-door heat exchanger (RDHx)",2026-05-31,https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/UptimeInstitute.GlobalDataCenterSurvey.2026.pdf
+30-39 kW,30,39,1,2,"Transitional hybrid air/liquid cooling",2026-05-31,https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/UptimeInstitute.GlobalDataCenterSurvey.2026.pdf
+40-49 kW,40,49,1,1,"Direct-to-chip liquid cooling begins (~50 kW threshold)",2026-05-31,https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/UptimeInstitute.GlobalDataCenterSurvey.2026.pdf
+50+ kW,50,160,2,3,"Ultra-high density liquid: only ~3% modal >50 kW; Uptime estimates <4% of US DCs can host ANY 100+ kW racks (<1% standard) for GB200/GB300 NVL72 (132-140 kW)",2026-08-18,https://www.datacenterknowledge.com/cooling/for-high-density-ai-available-data-center-space-may-not-be-usable

@@ -1,0 +1,22 @@
+step,metric,value,source_file
+Step 1: Rack & Spares,GB300 NVL72 all-in deployed capex,$40.7M/MW ($79.2k/GPU),data/01_unit_economics_verified.csv
+Step 1: Rack & Spares,NVL72 liquid running cost (incl. 13% spares),$4.87M-$5.32M/MW-yr,data/01_unit_economics_verified.csv
+Step 1: Rack & Spares,B200 hyperscaler vs neocloud break-even,$1.72/hr vs $2.91/hr (+69%),data/01_unit_economics_verified.csv
+Step 2: Tokens & Retirement,B200 vs MI355X iso-interactivity,MI355X -14 to -20% mid; B200 2.16x fast tail,data/02_tokens_and_flops.csv
+Step 2: Tokens & Retirement,Power-slot replacement crossover,5.5-6.5 yrs (vs 8.3yr K80/V100),data/02_tokens_and_flops.csv
+Step 3: Margin Tax & ASICs,Nvidia GAAP gross margin tax (Q3 FY27),74.8% ($18.8M-$25.9M/MW),data/03_architectures_and_fungibility.csv
+Step 3: Margin Tax & ASICs,TPU v7 token floor vs neocloud B200,$0.031-$0.036/M vs $0.091/M (3.0x),data/03_architectures_and_fungibility.csv
+Step 3: Fungibility & Credit,US data centers supporting 100+ kW racks,<4% any (<1% standard),data/dc_rack_density.csv
+Step 3: Fungibility & Credit,SpaceX Saturn A-3 (A3/A-) GPU SPV pricing,8.26% / +345 bp (+145 bp over SpaceX),data/ai_credit_spreads.csv
+Step 4: CoreWeave Market,CRWV HoldCo bonds & busted 2032 converts,74.8c (17.70%) / 43.3c (17.71%),data/crwv_market_pricing.csv
+Step 4: CoreWeave Market,CRWV 5-yr CDS vs Equity Market Cap,"1,155-1,289 bp (44-61% PD) vs $24.6B",data/crwv_market_pricing.csv
+Step 4: CoreWeave Stress,CRWV 2027-33 second-life cash (Steps 1-3),$28.8B -> $0.4B (-98%),data/04_coreweave_capstone.csv
+Step 4: CoreWeave Stress,CRWV 2033 HoldCo cash (Old book + Steps 1-3),-$4.4B (vs +$41.2B base),data/04_coreweave_capstone.csv
+Step 4: Survival Timeline,Blackwell required life X (debt break-even),6.7-8.0 yrs ($1.60-$2.00/hr; inf @ $1.15),data/04_coreweave_capstone.csv
+Step 4: Survival Timeline,Blackwell death multiplier Y & max post-FP4 g,2.36x tight / 3.56x cash (needs g <= 17%-21%/yr),data/nextgen_efficiency.csv
+Step 4: Escape Lanes,"Hopper 2027-28 windfall (348 MW, 0 BW 2nd life)",+$8.0B @ $2.50/hr (BE $1.76/hr; >$3B prepaid),data/crwv_escape_lanes.csv
+Step 4: Escape Lanes,First-life spread per 500 MW (2.9 GW runway),+$22.3B @ $22.5M/MW (BE $13.6M/MW),data/crwv_escape_lanes.csv
+Step 4: Escape Lanes,Q3 10-Q DC lease overhang & cancellable liab.,$80.4B-$97.3B leases / $1.92B cancellable,data/crwv_escape_lanes.csv
+Step 4: Peers & Buyers,Nebius vs CoreWeave (MCap & Net Debt/MCap),$24.9B (0.27x) vs $24.6B (1.77x),data/neocloud_comps.csv
+Step 4: Peers & Buyers,Anthropic 2030 active fleet ASIC share,11.0 GW / 14.9 GW (74% ASICs),../anthropic_ipo/data/compute_capacity.csv
+Step 4: Empirical Gaps,Amazon 2025 10-K AI server useful life,Reversed 6 -> 5 yrs (-$1.0B NI),data/depreciation_and_decay.csv
